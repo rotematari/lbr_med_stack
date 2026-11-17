@@ -168,6 +168,10 @@ ssh -t robot-rt '~/lbr_med_stack/overlays/launch_stationary.sh'                 
 ssh -t robot-rt '~/lbr_med_stack/overlays/launch_stationary.sh --record tau40'  # recording services on
 ```
 
+Then MoveIt on the workstation, always through the PhD repository's `packages/lbr-motion/tools/moveit_up.sh`
+(15 November 2026): it adds the table and the gripper to the planning scene before RViz opens, and starts the
+Hand-E driver with its RViz panel. A bare `move_group.launch.py` has neither the table nor the gripper.
+
 `--record LABEL` sets `LBR_RECORDING_ROOT=~/lbr_recordings/<date>-LABEL-<HHMMSS>` on this PC; each run the
 recording services start lands in `<root>/run-<id>` and the process log in `<root>.driver.log`. The launch is
 otherwise identical (JTC, 1000 Hz controllers, default system config with tau 0.04, the same thread pinning).
