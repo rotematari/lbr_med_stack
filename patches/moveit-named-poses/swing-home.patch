@@ -1,0 +1,20 @@
+diff --git a/lbr_moveit_config/med7_moveit_config/config/med7.srdf b/lbr_moveit_config/med7_moveit_config/config/med7.srdf
+index 63e98c4..77c5e83 100644
+--- a/lbr_moveit_config/med7_moveit_config/config/med7.srdf
++++ b/lbr_moveit_config/med7_moveit_config/config/med7.srdf
+@@ -31,6 +31,15 @@
+         <joint name="lbr_A6" value="0"/>
+         <joint name="lbr_A7" value="0"/>
+     </group_state>
++    <group_state name="swing_home" group="arm">
++        <joint name="lbr_A1" value="0"/>
++        <joint name="lbr_A2" value="0"/>
++        <joint name="lbr_A3" value="0"/>
++        <joint name="lbr_A4" value="-1.5707963"/>
++        <joint name="lbr_A5" value="0"/>
++        <joint name="lbr_A6" value="1.5707963"/>
++        <joint name="lbr_A7" value="1.5707963"/>
++    </group_state>
+     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+     <disable_collisions link1="lbr_link_0" link2="lbr_link_1" reason="Adjacent"/>
+     <disable_collisions link1="lbr_link_0" link2="lbr_link_2" reason="Never"/>
