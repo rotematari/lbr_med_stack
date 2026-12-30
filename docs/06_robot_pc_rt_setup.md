@@ -8,9 +8,6 @@ Set up and measured on 8 November 2026.
 
 | Item | Value |
 | --- | --- |
-| Hostname | `bro-103-01-pcl` (`bro-103-01-pcl.eng.tau.ac.il`, registered in TAU DNS) |
-| Campus address | `132.66.193.54` (DHCP, stable through the DNS registration) |
-| User | `roblab01` |
 | CPU / RAM | i9-12900KF: CPUs 0-15 are 8 performance cores (2 threads each), 16-23 efficiency cores; 62 GiB |
 | GPU | RTX 3060 Ti, NVIDIA 580 (DKMS), used for the display only |
 | Network | One port, `enp4s0` (Realtek RTL8125), on the lab switch shared with both robots |
@@ -19,17 +16,16 @@ Set up and measured on 8 November 2026.
 
 ## Access
 
-Add to `~/.ssh/config` on the workstation and copy a key with `ssh-copy-id robot-rt`:
+The PC's network name and login are not in this repository; ask the lab. Add them to
+`~/.ssh/config` on the workstation and copy a key with `ssh-copy-id robot-rt`:
 
 ```
 Host robot-rt
-    HostName bro-103-01-pcl.eng.tau.ac.il
-    User roblab01
+    HostName <name of the robot PC>
+    User <your user on it>
 ```
 
-SSH starts at boot and returned on its own after each reboot. For the screen, xrdp listens on
-port 3389: connect an RDP client (for example Microsoft's Windows App) to the hostname above. xrdp
-opens its own desktop session, not the physical monitor. Close remote desktop sessions during
+SSH starts at boot and returned on its own after each reboot. Close remote desktop sessions during
 robot runs.
 
 ## Boot safety
@@ -200,5 +196,3 @@ after it stopped, leaving nothing on this PC. `inspect_service_runs.py`: all fiv
   8 November 2026; original in `~/.bashrc.bak-2026-11-08`). New terminals there join the live robot's domain:
   mock bringups must source `viz/mock_env.sh` (domain 86).
 - Kinova (not in use): pin its controller to CPUs 2-5 before a 1 kHz run.
-- A temporary passwordless sudo rule, `/etc/sudoers.d/90-setup-temp`, exists for the setup;
-  remove it when setup is finished.
