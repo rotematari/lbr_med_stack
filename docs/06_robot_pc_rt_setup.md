@@ -164,7 +164,7 @@ ssh -t robot-rt '~/lbr_med_stack/overlays/launch_stationary.sh'                 
 ssh -t robot-rt '~/lbr_med_stack/overlays/launch_stationary.sh --record tau40'  # recording services on
 ```
 
-Then MoveIt on the workstation, always through the PhD repository's `packages/lbr-motion/tools/moveit_up.sh`
+Then MoveIt on the workstation, always through `tools/moveit_up.sh` of [lbr-motion](https://github.com/rotematari/lbr-motion)
 (15 November 2026): it adds the table and the gripper to the planning scene before RViz opens, and starts the
 Hand-E driver with its RViz panel. A bare `move_group.launch.py` has neither the table nor the gripper.
 
@@ -190,8 +190,8 @@ after it stopped, leaving nothing on this PC. `inspect_service_runs.py`: all fiv
 ## Open items
 
 - 02 and 05 carry a note pointing here (8 November 2026); their bodies still describe the workstation as the FRI
-  host and `LOCALHOST` discovery. The workstation live environment (`tactile-cable-sysid/operations/robot-sysid/live_env.sh`)
-  now uses `SUBNET`, and its `live_driver.sh` refuses to start without `192.170.10.1`.
+  host and `LOCALHOST` discovery. The workstation's live environment is `live_env.sh` at the top of this
+  repository; it uses `SUBNET`.
 - Workstation `~/.bashrc` now sets `ROS_DOMAIN_ID=85` and `ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET` (Rotem,
   8 November 2026; original in `~/.bashrc.bak-2026-11-08`). New terminals there join the live robot's domain:
   mock bringups must source `viz/mock_env.sh` (domain 86).

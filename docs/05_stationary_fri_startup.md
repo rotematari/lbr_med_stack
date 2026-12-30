@@ -187,9 +187,8 @@ Play control in **AUT**. Enter or confirm:
 
 1. Remote PC: `192.170.10.1`.
 2. Send period: `1 ms`.
-3. Receive multiplier: `1`.
-4. Control mode: `POSITION`.
-5. Client command mode: `POSITION`.
+3. Control mode: `POSITION_CONTROL`.
+4. Client command mode: `POSITION`.
 
 Follow the existing application's prompts through to the connection. Keep the
 robot at its current position. Do not launch MoveIt or publish a trajectory as a

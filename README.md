@@ -50,6 +50,9 @@ ros2 launch lbr_bringup mock.launch.py model:=med7
 ros2 launch lbr_bringup move_group.launch.py model:=med7 mode:=mock rviz:=true
 ```
 
+For the real robot, `source live_env.sh` in each terminal of the workstation instead of step 3: it adds ROS domain 85 and
+`SUBNET` discovery, so the terminal finds the driver on the robot PC ([06](docs/06_robot_pc_rt_setup.md)).
+
 The launch files and these arguments are verified against the pinned `jazzy-v2.4.3` source. You can
 inspect the installed interface at any time with `ros2 launch lbr_bringup mock.launch.py -s` and
 `ros2 launch lbr_bringup move_group.launch.py -s`.
